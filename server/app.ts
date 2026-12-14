@@ -335,9 +335,9 @@ export function createApiApp() {
   const app = express();
   app.set('trust proxy', 1);
 
-  // Protect against serverless adapters that pre-parse req.body before Express runs
+  // Protect against serverless adapters that already consumed the stream into req.body
   app.use((req, _res, next) => {
-    if (req.body && typeof req.body === 'object' && !(req as unknown as { _body?: boolean })._body) {
+    if (req.readableEnded && req.body && typeof req.body === 'object' && !(req as unknown as { _body?: boolean })._body) {
       (req as unknown as { _body: boolean })._body = true;
     }
     next();
