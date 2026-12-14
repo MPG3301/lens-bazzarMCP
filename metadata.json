@@ -1,0 +1,6 @@
+{
+  "name": "Lens Bazzar",
+  "description": "Multi-brand B2B contact lens commerce platform and exclusive optometrist business network serving Telangana and Andhra Pradesh, India.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
