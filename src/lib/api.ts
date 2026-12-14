@@ -76,16 +76,25 @@ async function apiFetch<T>(url: string, init?: RequestInit): Promise<T> {
     ...init,
   });
 
-  const data = await res.json().catch(() => ({}));
+  const contentType = res.headers.get('content-type') || '';
+  const isJson = contentType.includes('application/json');
+  const data = isJson ? await res.json().catch(() => null) : null;
+
   if (!res.ok) {
-    const err = new Error(data.error || `Request failed (${res.status})`) as Error & {
+    const errPayload = (data ?? {}) as { error?: string; fieldErrors?: Record<string, string[]> };
+    const err = new Error(errPayload.error || `Request failed (${res.status})`) as Error & {
       status?: number;
       fieldErrors?: Record<string, string[]>;
     };
     err.status = res.status;
-    err.fieldErrors = data.fieldErrors;
+    err.fieldErrors = errPayload.fieldErrors;
     throw err;
   }
+
+  if (data === null) {
+    throw new Error(`Unexpected response format from ${url}`);
+  }
+
   return data as T;
 }
 

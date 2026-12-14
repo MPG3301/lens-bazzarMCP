@@ -14,6 +14,7 @@ export function BrandDetailPage() {
 
   return (
     <CataloguePage
+      key={slug}
       initialBrand={slug}
       title={brand ? `${brand.name} Contact Lenses` : 'Brand Portfolio'}
       subtitle={

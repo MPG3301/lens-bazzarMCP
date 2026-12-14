@@ -14,6 +14,7 @@ export function CategoryPage() {
 
   return (
     <CataloguePage
+      key={slug}
       initialCategory={slug}
       title={category ? category.name : 'Category Catalogue'}
       subtitle={
